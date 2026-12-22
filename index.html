@@ -17,10 +17,11 @@ function sym(k,j,sq=false){
 let t=sq?'msubsup':'msub';
 return '<mrow data-n="'+k+'" data-j="'+j+'"><'+t+'><mi>'+abc[k]+'</mi><mn>'+j+'</mn>'+(sq?'<mn>2</mn>':'')+'</'+t+'></mrow>'}
 function formula(i){
+const answer=n===15&&i===0?'<div style="margin-top:18px"><math><mfrac>'+sym(15,0)+'<mn>2</mn></mfrac><mo>=</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>65537</mn></mfrac><mo>)</mo></math></div>':'';
 const [c,terms,signs]=layers[n-1],m=signs.length,j=i%m,sign=(signs[j]==='+')===(i<m)?'+':'−';
 let s=n===1?'<mo>−</mo><mn>1</mn>':sym(n-1,j);
 let rad=n===1?'<mn>65537</mn>':sym(n-1,j,true)+(c?'<mo>+</mo><mn>'+c+'</mn>':'')+terms.map(([o,w])=>'<mo>'+(w>0?'+':'−')+'</mo><mn>'+Math.abs(w)+'</mn>'+sym(n-1,(j+o)%m)).join('');
-return '<section id="r'+i+'"><math>'+sym(n,i)+'<mo>=</mo><mfrac><mrow>'+s+'<mo>'+sign+'</mo><msqrt>'+rad+'</msqrt></mrow><mn>2</mn></mfrac></math></section>'}
+return '<section id="r'+i+'"><math>'+sym(n,i)+'<mo>=</mo><mfrac><mrow>'+s+'<mo>'+sign+'</mo><msqrt>'+rad+'</msqrt></mrow><mn>2</mn></mfrac></math>'+answer+'</section>'}
 function show(){
 let [k,j,a]=(location.hash.slice(1)||'8/0/0').split('/').map(Number);
 n=k>=1&&k<=15&&Number.isInteger(k)?k:1;i=Number.isInteger(j)&&j>=0&&j<2**n?j:0;
